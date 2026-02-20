@@ -1,0 +1,11 @@
+# Environments
+.env
+
+# Tests
+job.html
+page.html
+test_scrape.py
+
+# Python
+__pycache__/
+*.pyc
