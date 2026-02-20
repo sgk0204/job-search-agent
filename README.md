@@ -24,12 +24,25 @@ GMAIL_APP_PASSWORD="your_16_character_app_password_here"
 RAPIDAPI_KEY="your_long_rapidapi_key_here"
 ```
 
-## Running the Script
+## Running the Script Locally
 After saving your `.env` file, simply run:
 
 ```bash
 python job_agent.py
 ```
+
+## Cloud Deployment (Automated Daily Runs)
+This repository is configured to run automatically every day at **9:00 AM IST** using **GitHub Actions**, completely for free!
+
+For the automated runner to work, it needs access to your passwords securely:
+1. Go to your repository on GitHub.
+2. Click on **Settings** > **Secrets and variables** > **Actions**.
+3. Click **New repository secret**.
+4. Create the following two secrets with the exact names:
+   * Name: `GMAIL_APP_PASSWORD` | Secret: *Your 16-character app password*
+   * Name: `RAPIDAPI_KEY` | Secret: *Your RapidAPI key*
+
+Once added, the script will automatically wake up every day, search for new jobs, and email you. You can also manually trigger it by going to the **Actions** tab in GitHub, selecting the workflow, and clicking **Run workflow**.
 
 The script will:
 1. Scrape **TimesJobs** for the roles you specified.
